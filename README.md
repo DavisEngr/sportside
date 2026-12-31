@@ -5,11 +5,10 @@ The landing page for Sportside, an iPhone app for live scores. It is one static 
 | Path | What it is |
 | --- | --- |
 | `index.html` | The page: markup and styles in one file |
-| `img/*.webp` | 3D renders of the iPhone 18 Pro Max with real app captures on screen |
+| `img/phone-*.webp` | Real app captures shown in Apple's iPhone 18 Pro Max product bezel |
 | `img/share.jpg` | The picture shown when the link is shared |
-| `render/` | The Blender scripts that make the phone pictures |
 | `fonts/` | Anton and Inter, with their licence |
 
-To change a screen, put new 1320 x 2868 captures in one folder under the same names, set that folder and the output folder at the top of `render/phone.py`, run `python3 render/scenes.py -- 1 hero` (needs `pip install bpy pillow`), and save the result as WebP in `img/`.
+The iPhone frame in `img/phone-*.webp` comes from Apple Design Resources and stays under Apple's license. It may be used only for mock-ups of interfaces for software that runs on Apple's platforms, and must not be extracted or reused on its own.
 
 GitHub Pages serves the site from the `main` branch.

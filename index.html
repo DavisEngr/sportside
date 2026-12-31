@@ -40,15 +40,15 @@ nav{display:flex;align-items:center;padding:22px var(--gut) 0}nav .wrap{display:
 h1{font-size:clamp(60px,8vw,114px);line-height:1.02}
 .hero .lead{max-width:32ch;margin-top:24px;color:#e4e6db}
 .soon{display:inline-block;margin-top:34px;background:#fff;color:var(--ink);font-weight:650;border-radius:99px;padding:16px 28px}
-.hero img.r{width:138%;max-width:none;margin:-10% -14% -12% -17%;filter:drop-shadow(0 50px 50px #0008)}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,30px);width:100%}.ph{width:100%}.hero .duo{max-width:680px;justify-self:end;padding:28px 0 56px}
 
 /* Tonight's game, split in the two teams' colors as the app does it */
 .game{position:relative;isolation:isolate;overflow:hidden;padding:clamp(76px,8vw,120px) var(--gut);background:var(--hou)}
 .game::before,.game::after{content:"";position:absolute;inset:0;z-index:-1;background:#3a1360;clip-path:polygon(calc(50% + 11vw) 0,100% 0,100% 100%,calc(50% - 11vw) 100%)}
 .game::after{background:linear-gradient(200deg,#6a31a3,var(--lal) 55%);clip-path:polygon(calc(50% + 11vw + 34px) 0,100% 0,100% 100%,calc(50% - 11vw + 34px) 100%)}
 .game .hd{text-align:center}.game .hd .lead{margin-top:16px}
-.court{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,430px) minmax(0,1fr);align-items:center;gap:clamp(20px,3vw,48px);margin-top:24px}
-.court img{width:112%;max-width:none;margin:0 -6%;filter:drop-shadow(0 40px 44px #0009)}
+.court{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,430px) minmax(0,1fr);align-items:center;gap:clamp(20px,3vw,48px);margin-top:44px}
+.court img{width:100%}
 .side .big{font:400 clamp(120px,17vw,260px)/.95 var(--num);display:block}
 .side dl{margin-top:26px;display:grid;gap:18px}.side dt{font-weight:650;font-size:19px}.side dd{max-width:30ch;margin-top:2px}
 .side.r{text-align:right}.side.r dd{margin-left:auto}
@@ -57,7 +57,7 @@ h1{font-size:clamp(60px,8vw,114px);line-height:1.02}
 .lock{background:var(--paper);color:var(--ink);overflow:hidden;padding:clamp(76px,9vw,140px) var(--gut)}
 .lock .wrap{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(32px,4vw,64px);align-items:center}
 .lock .lead{margin-top:20px;max-width:34ch}
-.lock img{width:150%;max-width:none;margin:-10% -26% -10% -20%;mask:linear-gradient(#0000,#000 9% 88%,#0000),linear-gradient(90deg,#0000,#000 9%);mask-composite:intersect}
+.lock .duo{max-width:640px;justify-self:end}
 .al{margin-top:34px;border-top:2px solid var(--ink)}.al li{display:grid;grid-template-columns:170px minmax(0,1fr);gap:4px 16px;padding:13px 0;border-bottom:1px solid #12160326}.al b{font-weight:650}.al span{color:#4c513f}
 
 /* Screens */
@@ -73,7 +73,7 @@ figcaption{margin-top:26px;font:400 27px/1.2 var(--num)}figcaption span{display:
 .lg .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(32px,5vw,80px);align-items:center}
 .lg dl{margin-top:34px;border-top:2px solid var(--ink)}.lg dl div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:baseline;padding:12px 0;border-bottom:1px solid #12160326}
 .lg dt{font-size:16px;color:#4c513f}.lg dd{font:400 clamp(23px,2.35vw,34px)/1.25 var(--num);display:flex;flex-wrap:wrap;gap:0 26px}.lg dd span{white-space:nowrap}
-.lg img{width:136%;max-width:none;margin:-8% -14% -8% -22%;filter:drop-shadow(0 40px 40px #0005)}
+.lg img{width:min(100%,360px);justify-self:end}
 
 /* Close */
 .end{background:var(--red);position:relative;isolation:isolate;overflow:hidden;padding:clamp(80px,10vw,150px) var(--gut)}
@@ -83,24 +83,19 @@ figcaption{margin-top:26px;font:400 27px/1.2 var(--num)}figcaption span{display:
 .end .soon{margin-top:28px}
 footer{background:#000;color:var(--dim);padding:44px var(--gut);font-size:15px}footer .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px 72px}footer .brand{color:#fff;align-self:start}footer p{max-width:74ch}footer p+p{margin-top:8px}
 
-@media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){
- .court img,.lg img{animation:up linear both;animation-timeline:view();animation-range:entry 0% cover 50%}
- .lock img{animation:in linear both;animation-timeline:view();animation-range:entry 0% cover 50%}
- @keyframes up{from{transform:translateY(90px)}}@keyframes in{from{transform:translateX(90px)}}
-}.hero img.r{animation:land .9s cubic-bezier(.2,.8,.2,1) both}@keyframes land{from{transform:translate(50px,70px) rotate(3deg)}}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 @media(max-width:860px){
  .hero{min-height:0}.hero .in{grid-template-columns:minmax(0,1fr);padding-top:36px}
  .hero::before{clip-path:polygon(0 calc(100% - 78vw),100% calc(100% - 104vw),100% 100%,0 100%)}
  .hero::after{clip-path:polygon(0 calc(100% - 74vw),100% calc(100% - 100vw),100% 100%,0 100%)}
- h1{font-size:clamp(58px,17.5vw,104px)}.hero img.r{width:134%;margin:-10% -17% -12%}
+ h1{font-size:clamp(58px,17.5vw,104px)}.hero .duo{justify-self:center;max-width:560px;padding:28px 0 44px}
  .go{gap:20px}.go a:nth-child(2){display:none}
- .court{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px}.court>img{grid-column:1/-1;grid-row:1;width:min(104%,400px);margin:0 auto;justify-self:center}
- .court{align-items:start}.side .big{font-size:27vw}.side dt{font-size:17px}.side dd{font-size:16px;line-height:1.45}
+ .court{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px}.court>img{grid-column:1/-1;grid-row:1;width:min(84%,360px);margin:0 auto;justify-self:center}
+ .court{align-items:start;row-gap:32px}.side .big{font-size:27vw}.side dt{font-size:17px}.side dd{font-size:16px;line-height:1.45}
  .lock .wrap,.lg .wrap,.end .wrap{grid-template-columns:minmax(0,1fr)}
- .lock img{width:150%;margin:-6% -20% -10% -28%}.al li{grid-template-columns:minmax(0,1fr);gap:0}
- .lg img{width:min(116%,440px);margin:-6% auto -10%;justify-self:center}.lg dl div{grid-template-columns:minmax(0,1fr);gap:2px}
+ .lock .duo{justify-self:center}.al li{grid-template-columns:minmax(0,1fr);gap:0}
+ .lg img{width:min(84%,340px);justify-self:center}.lg dl div{grid-template-columns:minmax(0,1fr);gap:2px}
  .end::before{clip-path:polygon(0 0,100% 0,100% 170px,0 270px)}.end img{width:150px}
  footer .wrap{grid-template-columns:minmax(0,1fr)}
 }
@@ -118,7 +113,7 @@ footer{background:#000;color:var(--dim);padding:44px var(--gut);font-size:15px}f
    <p class="lead">Sportside opens on the teams you follow, then shows you what else is worth watching right now.</p>
    <p class="soon">Coming to iPhone</p>
   </div>
-  <img class="r" src="img/hero.webp" width="1700" height="1700" fetchpriority="high" alt="Two iPhone 18 Pro Max phones showing Sportside's Home screen, one in dark mode and one in light mode, with live games in their teams' colors.">
+  <div class="duo"><img class="ph" src="img/phone-home2-dark.webp" width="980" height="2000" fetchpriority="high" alt="Sportside's Home screen in dark mode on an iPhone 18 Pro Max, with live games in their teams' colors."><img class="ph" src="img/phone-home2-light.webp" width="980" height="2000"  alt="The same Home screen in light mode."></div>
  </div>
 </header>
 
@@ -126,7 +121,7 @@ footer{background:#000;color:var(--dim);padding:44px var(--gut);font-size:15px}f
  <div class="hd"><h2>See how the game got here.</h2><p class="lead">Every game takes on its two teams' colors, with the whole story underneath.</p></div>
  <div class="court">
   <div class="side"><span class="big" aria-hidden="true">51</span><dl><div><dt>Shot map</dt><dd>Every make and miss, where it happened on the floor.</dd></div><div><dt>Win chance</dt><dd>Who's in control, play after play.</dd></div></dl></div>
-  <img src="img/game.webp" width="900" height="1800" loading="lazy" alt="A live game in Sportside: Rockets 51, Lakers 52, with every shot marked on the court.">
+  <img class="ph" src="img/phone-game.webp" width="980" height="2000" loading="lazy" alt="A live game in Sportside: Rockets 51, Lakers 52, with every shot marked on the court.">
   <div class="side r"><span class="big" aria-hidden="true">52</span><dl><div><dt>Lead chart</dt><dd>Who's been ahead, by how much and when it changed.</dd></div><div><dt>Box score and plays</dt><dd>Player stats and full play-by-play as they happen.</dd></div></dl></div>
  </div>
 </div></section>
@@ -141,17 +136,17 @@ footer{background:#000;color:var(--dim);padding:44px var(--gut);font-size:15px}f
    <li><b>Quiet times</b><span>No score or player alerts between two times you pick</span></li>
    <li><b>No spoilers</b><span>Hide a team's scores until you ask to see them</span></li>
   </ul></div>
- <img src="img/lock.webp" width="1800" height="1350" loading="lazy" alt="An iPhone lying on a table with a live Rockets and Lakers score on its Lock Screen, beside another showing the game's win chance chart.">
+ <div class="duo"><img class="ph" src="img/phone-lock-screen.webp" width="980" height="2000" loading="lazy" alt="An iPhone Lock Screen with a live Rockets and Lakers score."><img class="ph" src="img/phone-game-chart.webp" width="980" height="2000" loading="lazy" alt="The same game's win chance and lead charts."></div>
 </div></section>
 
 <section class="more" id="screens">
  <div class="hd"><div class="wrap"><h2>More ways to follow a night of games.</h2><div class="ar"><button id="prev" aria-label="Previous screens"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button id="next" aria-label="More screens"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></div></div>
  <div class="gal" id="gal" tabindex="0" role="region" aria-label="App screens, scrolls sideways">
-  <figure><img src="img/flat-replay.webp" width="720" height="1480" loading="lazy" alt="A game being played back, with the shots so far on the court and a slider below."><figcaption>Replay<span>Step back through a game, play by play.</span></figcaption></figure>
-  <figure><img src="img/flat-game-night.webp" width="720" height="1480" loading="lazy" alt="Four live games shown together on one screen."><figcaption>Game night<span>Four live games on one screen.</span></figcaption></figure>
-  <figure><img src="img/flat-scores.webp" width="720" height="1480" loading="lazy" alt="The day's games with their scores."><figcaption>Scores<span>Every game, by day and league.</span></figcaption></figure>
-  <figure><img src="img/flat-on-tv.webp" width="720" height="1480" loading="lazy" alt="Games listed with the channel each one is on."><figcaption>On TV<span>What's on, and which of your services has it.</span></figcaption></figure>
-  <figure><img src="img/flat-standings.webp" width="720" height="1480" loading="lazy" alt="The NBA Eastern Conference table."><figcaption>Standings<span>Where every team sits today.</span></figcaption></figure>
+  <figure><img class="ph" src="img/phone-replay.webp" width="980" height="2000" loading="lazy" alt="A game being played back, with the shots so far on the court and a slider below."><figcaption>Replay<span>Step back through a game, play by play.</span></figcaption></figure>
+  <figure><img class="ph" src="img/phone-game-night.webp" width="980" height="2000" loading="lazy" alt="Four live games shown together on one screen."><figcaption>Game night<span>Four live games on one screen.</span></figcaption></figure>
+  <figure><img class="ph" src="img/phone-box-score.webp" width="980" height="2000" loading="lazy" alt="Player stats for a live game."><figcaption>Box score<span>Player stats as the game goes on.</span></figcaption></figure>
+  <figure><img class="ph" src="img/phone-on-tv.webp" width="980" height="2000" loading="lazy" alt="Games listed with the channel each one is on."><figcaption>On TV<span>What's on, and which of your services has it.</span></figcaption></figure>
+  <figure><img class="ph" src="img/phone-standings.webp" width="980" height="2000" loading="lazy" alt="The NBA Eastern Conference table."><figcaption>Standings<span>Where every team sits today.</span></figcaption></figure>
  </div>
 </section>
 
@@ -165,14 +160,14 @@ footer{background:#000;color:var(--dim);padding:44px var(--gut);font-size:15px}f
    <div><dt>Baseball</dt><dd><span>MLB</span></dd></div>
    <div><dt>And more</dt><dd><span>Formula 1</span><span>PGA Tour</span><span>Tennis</span><span>UFC</span></dd></div>
   </dl></div>
- <img src="img/light.webp" width="1100" height="1700" loading="lazy" alt="Sportside's Home screen in light mode on a silver iPhone 18 Pro Max.">
+ <img class="ph" src="img/phone-scores.webp" width="980" height="2000" loading="lazy" alt="The day's live games across basketball, football and hockey, with their scores.">
 </div></section>
 
 <section class="end"><div class="wrap"><img src="img/icon.png" width="250" height="250" loading="lazy" alt="The Sportside icon: a trophy split between white and red."><div><h2>Pick your teams. The scores come to you.</h2><p class="soon">Coming to iPhone</p></div></div></section>
 
 <footer><div class="wrap"><a class="brand" href="#top"><img src="img/icon.png" alt="" width="42" height="42">Sportside</a>
  <div><p>Scores, schedules and team logos in the app come from ESPN's public feed. Sportside isn't connected to ESPN or to any league or team, and team names and logos belong to their owners.</p>
- <p>App screens are real captures, shown on rendered phones. iPhone is a trademark of Apple Inc.</p></div></div></footer>
+ <p>App screens are real captures. iPhone is a trademark of Apple Inc., registered in the U.S. and other countries.</p></div></div></footer>
 <script>{const g=document.getElementById('gal'),by=d=>g.scrollBy({left:d*(g.firstElementChild.offsetWidth+40),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
 document.getElementById('prev').addEventListener('click',()=>by(-1));document.getElementById('next').addEventListener('click',()=>by(1))}</script>
 </body>
