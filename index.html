@@ -64,13 +64,9 @@ h1{font-size:clamp(60px,8vw,114px);line-height:1.02}
 .maps{background:#000;padding:clamp(76px,9vw,140px) var(--gut)}.maps h2{text-align:center}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,360px));justify-content:center;gap:clamp(20px,8vw,120px);margin-top:52px}
 
-/* Playoffs: a football field under lights, one line every five yards */
-.nfl{position:relative;isolation:isolate;overflow:hidden;background:#14532b;padding:clamp(76px,9vw,140px) var(--gut)}
-.nfl::before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(98deg,#ffffff1f 0 3px,#0000 3px clamp(70px,9vw,130px)),repeating-linear-gradient(98deg,#0000 0 clamp(70px,9vw,130px),#0002 clamp(70px,9vw,130px) calc(2*clamp(70px,9vw,130px)))}
-.nfl .wrap,.delay .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(32px,6vw,90px);align-items:center}
-.nfl .lead,.delay .lead{margin-top:20px;max-width:36ch}.nfl h3{margin-top:30px;font-size:21px}.nfl h3+p{max-width:38ch;margin-top:4px}
-
 /* TV delay */
+.delay .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(32px,6vw,90px);align-items:center}
+.delay .lead{margin-top:20px;max-width:36ch}
 .delay{background:var(--red);padding:clamp(76px,9vw,140px) var(--gut)}.delay .wrap{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}.delay .ph{width:min(100%,360px);justify-self:center}
 
 /* Screens */
@@ -103,16 +99,16 @@ footer{background:#000;color:var(--dim);padding:44px var(--gut);font-size:15px}f
  .hero::before{clip-path:polygon(0 calc(100% - 78vw),100% calc(100% - 104vw),100% 100%,0 100%)}
  .hero::after{clip-path:polygon(0 calc(100% - 74vw),100% calc(100% - 100vw),100% 100%,0 100%)}
  h1{font-size:clamp(58px,17.5vw,104px)}.hero .duo{justify-self:center;max-width:560px;padding:28px 0 44px}
- .go{gap:20px}.go a:nth-child(2),.go a:nth-child(3){display:none}
+ .go{gap:20px}.go a:nth-child(2){display:none}
  .court{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px}.court>img{grid-column:1/-1;grid-row:1;width:min(84%,360px);margin:0 auto;justify-self:center}
  .court{align-items:start;row-gap:32px}.side .big{font-size:27vw}.side dt{font-size:17px}.side dd{font-size:16px;line-height:1.45}
- .nfl .wrap,.delay .wrap,.lock .wrap,.lg .wrap,.end .wrap{grid-template-columns:minmax(0,1fr)}
+ .delay .wrap,.lock .wrap,.lg .wrap,.end .wrap{grid-template-columns:minmax(0,1fr)}
  .lock .duo{justify-self:center}.al li{grid-template-columns:minmax(0,1fr);gap:0}
  .lg img{width:min(84%,340px);justify-self:center}.lg dl div{grid-template-columns:minmax(0,1fr);gap:2px}
  .end::before{clip-path:polygon(0 0,100% 0,100% 170px,0 270px)}.end img{width:150px}
  footer .wrap{grid-template-columns:minmax(0,1fr)}
 }
-@media(max-width:860px){.nfl .duo{max-width:560px;justify-self:center}.delay .ph{order:2;width:min(84%,340px)}}
+@media(max-width:860px){.delay .ph{order:2;width:min(84%,340px)}}
 @media(max-width:560px){.two{grid-template-columns:minmax(0,300px);gap:52px}.ar{display:none}}
 @media(max-width:360px){.go a:first-child{display:none}}
 </style>
@@ -120,7 +116,7 @@ footer{background:#000;color:var(--dim);padding:44px var(--gut);font-size:15px}f
 <body>
 <header class="hero" id="top">
  <nav><div class="wrap"><a class="brand" href="#top"><img src="img/icon.png" alt="" width="42" height="42">Sportside</a>
-  <div class="go"><a href="#game">Games</a><a href="#predictor">Playoffs</a><a href="#screens">Screens</a><a href="#leagues">Leagues</a></div></div></nav>
+  <div class="go"><a href="#game">Games</a><a href="#screens">Screens</a><a href="#leagues">Leagues</a></div></div></nav>
  <div class="in">
   <div>
    <h1>Live scores, with your teams first.</h1>
@@ -146,14 +142,6 @@ footer{background:#000;color:var(--dim);padding:44px var(--gut);font-size:15px}f
   <figure><img class="ph" src="img/phone-soccer-shots.webp" width="980" height="2000" loading="lazy" alt="A soccer match with every shot marked on the pitch."><figcaption>Soccer shot map<span>See where each shot came from and which ones were goals. Tap one to see who took it.</span></figcaption></figure>
   <figure><img class="ph" src="img/phone-pitch-tracker.webp" width="980" height="2000" loading="lazy" alt="One at-bat with each pitch marked around the strike zone."><figcaption>Baseball pitch tracker<span>Follow every MLB at-bat, with each pitch's type, speed and approximate spot.</span></figcaption></figure>
  </div>
-</div></section>
-
-<section class="nfl" id="predictor"><div class="wrap">
- <div><h2>Play out the NFL playoff race.</h2>
-  <p class="lead">Pick the winners of the games that are left and watch the seeds change as you go, all the way to your Super Bowl champion.</p>
-  <h3>Who to root for</h3>
-  <p>Follow an NFL team and Sportside shows which results would help it most. It counts every remaining game as a toss-up, so it's a guide, not a forecast.</p></div>
- <div class="duo"><img class="ph" src="img/phone-predictor.webp" width="980" height="2000" loading="lazy" alt="The playoff predictor, with both conferences seeded and picks made."><img class="ph" src="img/phone-rooting.webp" width="980" height="2000" loading="lazy" alt="The results that would most help a followed team."></div>
 </div></section>
 
 <section class="lock"><div class="wrap">
