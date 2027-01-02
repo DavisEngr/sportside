@@ -17,7 +17,7 @@
 <style>
 @font-face{font-family:Anton;src:url(fonts/anton.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Inter;src:url(fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
-:root{color-scheme:dark;--ink:#121603;--red:#e0301a;--seam:#8f1b0d;--hou:#c8102e;--lal:#552583;--paper:#f1f1ed;--dim:#b4b8a8;--gut:max(5vw,20px,env(safe-area-inset-left),env(safe-area-inset-right));--num:Anton,"Arial Narrow",Impact,sans-serif}
+:root{color-scheme:dark;--ink:#121603;--red:#e0301a;--seam:#8f1b0d;--home:#007a33;--away:#4b1f8f;--paper:#f1f1ed;--dim:#b4b8a8;--gut:max(5vw,20px,env(safe-area-inset-left),env(safe-area-inset-right));--num:Anton,"Arial Narrow",Impact,sans-serif}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
 body{margin:0;background:#000;color:#fff;font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -43,9 +43,9 @@ h1{font-size:clamp(60px,8vw,114px);line-height:1.02}
 .duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,30px);width:100%}.ph{width:100%}.hero .duo{max-width:680px;justify-self:end;padding:28px 0 56px}
 
 /* Tonight's game, split in the two teams' colors as the app does it */
-.game{position:relative;isolation:isolate;overflow:hidden;padding:clamp(76px,8vw,120px) var(--gut);background:var(--hou)}
+.game{position:relative;isolation:isolate;overflow:hidden;padding:clamp(76px,8vw,120px) var(--gut);background:var(--home)}
 .game::before,.game::after{content:"";position:absolute;inset:0;z-index:-1;background:#3a1360;clip-path:polygon(calc(50% + 11vw) 0,100% 0,100% 100%,calc(50% - 11vw) 100%)}
-.game::after{background:linear-gradient(200deg,#6a31a3,var(--lal) 55%);clip-path:polygon(calc(50% + 11vw + 34px) 0,100% 0,100% 100%,calc(50% - 11vw + 34px) 100%)}
+.game::after{background:linear-gradient(200deg,#5f2bb0,var(--away) 55%);clip-path:polygon(calc(50% + 11vw + 34px) 0,100% 0,100% 100%,calc(50% - 11vw + 34px) 100%)}
 .game .hd{text-align:center}.game .hd .lead{margin-top:16px}
 .court{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,430px) minmax(0,1fr);align-items:center;gap:clamp(20px,3vw,48px);margin-top:44px}
 .court img{width:100%}
@@ -59,6 +59,19 @@ h1{font-size:clamp(60px,8vw,114px);line-height:1.02}
 .lock .lead{margin-top:20px;max-width:34ch}
 .lock .duo{max-width:640px;justify-self:end}
 .al{margin-top:34px;border-top:2px solid var(--ink)}.al li{display:grid;grid-template-columns:170px minmax(0,1fr);gap:4px 16px;padding:13px 0;border-bottom:1px solid #12160326}.al b{font-weight:650}.al span{color:#4c513f}
+
+/* One picture per sport */
+.maps{background:#000;padding:clamp(76px,9vw,140px) var(--gut)}.maps h2{text-align:center}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,360px));justify-content:center;gap:clamp(20px,8vw,120px);margin-top:52px}
+
+/* Playoffs: a football field under lights, one line every five yards */
+.nfl{position:relative;isolation:isolate;overflow:hidden;background:#14532b;padding:clamp(76px,9vw,140px) var(--gut)}
+.nfl::before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(98deg,#ffffff1f 0 3px,#0000 3px clamp(70px,9vw,130px)),repeating-linear-gradient(98deg,#0000 0 clamp(70px,9vw,130px),#0002 clamp(70px,9vw,130px) calc(2*clamp(70px,9vw,130px)))}
+.nfl .wrap,.delay .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(32px,6vw,90px);align-items:center}
+.nfl .lead,.delay .lead{margin-top:20px;max-width:36ch}.nfl h3{margin-top:30px;font-size:21px}.nfl h3+p{max-width:38ch;margin-top:4px}
+
+/* TV delay */
+.delay{background:var(--red);padding:clamp(76px,9vw,140px) var(--gut)}.delay .wrap{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}.delay .ph{width:min(100%,360px);justify-self:center}
 
 /* Screens */
 .more{padding:clamp(76px,9vw,140px) 0 clamp(64px,7vw,110px);background:#000}
@@ -90,53 +103,78 @@ footer{background:#000;color:var(--dim);padding:44px var(--gut);font-size:15px}f
  .hero::before{clip-path:polygon(0 calc(100% - 78vw),100% calc(100% - 104vw),100% 100%,0 100%)}
  .hero::after{clip-path:polygon(0 calc(100% - 74vw),100% calc(100% - 100vw),100% 100%,0 100%)}
  h1{font-size:clamp(58px,17.5vw,104px)}.hero .duo{justify-self:center;max-width:560px;padding:28px 0 44px}
- .go{gap:20px}.go a:nth-child(2){display:none}
+ .go{gap:20px}.go a:nth-child(2),.go a:nth-child(3){display:none}
  .court{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px}.court>img{grid-column:1/-1;grid-row:1;width:min(84%,360px);margin:0 auto;justify-self:center}
  .court{align-items:start;row-gap:32px}.side .big{font-size:27vw}.side dt{font-size:17px}.side dd{font-size:16px;line-height:1.45}
- .lock .wrap,.lg .wrap,.end .wrap{grid-template-columns:minmax(0,1fr)}
+ .nfl .wrap,.delay .wrap,.lock .wrap,.lg .wrap,.end .wrap{grid-template-columns:minmax(0,1fr)}
  .lock .duo{justify-self:center}.al li{grid-template-columns:minmax(0,1fr);gap:0}
  .lg img{width:min(84%,340px);justify-self:center}.lg dl div{grid-template-columns:minmax(0,1fr);gap:2px}
  .end::before{clip-path:polygon(0 0,100% 0,100% 170px,0 270px)}.end img{width:150px}
  footer .wrap{grid-template-columns:minmax(0,1fr)}
 }
-@media(max-width:560px){.ar{display:none}}
+@media(max-width:860px){.nfl .duo{max-width:560px;justify-self:center}.delay .ph{order:2;width:min(84%,340px)}}
+@media(max-width:560px){.two{grid-template-columns:minmax(0,300px);gap:52px}.ar{display:none}}
 @media(max-width:360px){.go a:first-child{display:none}}
 </style>
 </head>
 <body>
 <header class="hero" id="top">
  <nav><div class="wrap"><a class="brand" href="#top"><img src="img/icon.png" alt="" width="42" height="42">Sportside</a>
-  <div class="go"><a href="#game">Games</a><a href="#screens">Screens</a><a href="#leagues">Leagues</a></div></div></nav>
+  <div class="go"><a href="#game">Games</a><a href="#predictor">Playoffs</a><a href="#screens">Screens</a><a href="#leagues">Leagues</a></div></div></nav>
  <div class="in">
   <div>
    <h1>Live scores, with your teams first.</h1>
    <p class="lead">Sportside opens on the teams you follow, then shows you what else is worth watching right now.</p>
    <p class="soon">Coming to iPhone</p>
   </div>
-  <div class="duo"><img class="ph" src="img/phone-home2-dark.webp" width="980" height="2000" fetchpriority="high" alt="Sportside's Home screen in dark mode on an iPhone 18 Pro Max, with live games in their teams' colors."><img class="ph" src="img/phone-home2-light.webp" width="980" height="2000"  alt="The same Home screen in light mode."></div>
+  <div class="duo"><img class="ph" src="img/phone-home2-dark.webp" width="980" height="2000" fetchpriority="high" alt="Sportside's Home screen in dark mode on an iPhone 18 Pro Max, with live games in their teams' colors."><img class="ph" src="img/phone-home-light.webp" width="980" height="2000"  alt="The Home screen in light mode, with five followed teams and the day's games."></div>
  </div>
 </header>
 
 <section class="game" id="game"><div class="wrap">
  <div class="hd"><h2>See how the game got here.</h2><p class="lead">Every game takes on its two teams' colors, with the whole story underneath.</p></div>
  <div class="court">
-  <div class="side"><span class="big" aria-hidden="true">51</span><dl><div><dt>Shot map</dt><dd>Every make and miss, where it happened on the floor.</dd></div><div><dt>Win chance</dt><dd>Who's in control, play after play.</dd></div></dl></div>
-  <img class="ph" src="img/phone-game.webp" width="980" height="2000" loading="lazy" alt="A live game in Sportside: Rockets 51, Lakers 52, with every shot marked on the court.">
-  <div class="side r"><span class="big" aria-hidden="true">52</span><dl><div><dt>Lead chart</dt><dd>Who's been ahead, by how much and when it changed.</dd></div><div><dt>Box score and plays</dt><dd>Player stats and full play-by-play as they happen.</dd></div></dl></div>
+  <div class="side"><span class="big" aria-hidden="true">121</span><dl><div><dt>Shot map</dt><dd>Every make and miss, where it happened on the floor.</dd></div><div><dt>Win chance</dt><dd>Who's in control, play after play.</dd></div></dl></div>
+  <img class="ph" src="img/phone-game.webp" width="980" height="2000" loading="lazy" alt="A finished game in Sportside: Celtics 121, Jazz 107, with every shot marked on the court.">
+  <div class="side r"><span class="big" aria-hidden="true">107</span><dl><div><dt>Lead chart</dt><dd>Who's been ahead, by how much and when it changed.</dd></div><div><dt>Box score and plays</dt><dd>Player stats and full play-by-play as they happen.</dd></div></dl></div>
  </div>
+</div></section>
+
+<section class="maps"><div class="wrap">
+ <h2>Every sport gets its own picture.</h2>
+ <div class="two">
+  <figure><img class="ph" src="img/phone-soccer-shots.webp" width="980" height="2000" loading="lazy" alt="A soccer match with every shot marked on the pitch."><figcaption>Soccer shot map<span>See where each shot came from and which ones were goals. Tap one to see who took it.</span></figcaption></figure>
+  <figure><img class="ph" src="img/phone-pitch-tracker.webp" width="980" height="2000" loading="lazy" alt="One at-bat with each pitch marked around the strike zone."><figcaption>Baseball pitch tracker<span>Follow every MLB at-bat, with each pitch's type, speed and approximate spot.</span></figcaption></figure>
+ </div>
+</div></section>
+
+<section class="nfl" id="predictor"><div class="wrap">
+ <div><h2>Play out the NFL playoff race.</h2>
+  <p class="lead">Pick the winners of the games that are left and watch the seeds change as you go, all the way to your Super Bowl champion.</p>
+  <h3>Who to root for</h3>
+  <p>Follow an NFL team and Sportside shows which results would help it most. It counts every remaining game as a toss-up, so it's a guide, not a forecast.</p></div>
+ <div class="duo"><img class="ph" src="img/phone-predictor.webp" width="980" height="2000" loading="lazy" alt="The playoff predictor, with both conferences seeded and picks made."><img class="ph" src="img/phone-rooting.webp" width="980" height="2000" loading="lazy" alt="The results that would most help a followed team."></div>
 </div></section>
 
 <section class="lock"><div class="wrap">
  <div><h2>The score stays on your Lock Screen.</h2>
-  <p class="lead">Tap Follow live on any game and put your phone down. Alerts cover the rest, and you choose which ones.</p>
+  <p class="lead">Tap Follow live on any game and put your phone down. Alerts cover the rest, and every team can have its own.</p>
   <ul class="al">
+   <li><b>Set for each team</b><span>Every touchdown from one, only the final from another</span></li>
    <li><b>Close finish</b><span>When it's tight near the end</span></li>
    <li><b>Late lead change</b><span>When the lead flips near the end</span></li>
    <li><b>Your players</b><span>Goals, touchdowns, home runs and triple-doubles</span></li>
    <li><b>Quiet times</b><span>No score or player alerts between two times you pick</span></li>
    <li><b>No spoilers</b><span>Hide a team's scores until you ask to see them</span></li>
   </ul></div>
- <div class="duo"><img class="ph" src="img/phone-lock-screen.webp" width="980" height="2000" loading="lazy" alt="An iPhone Lock Screen with a live Rockets and Lakers score."><img class="ph" src="img/phone-game-chart.webp" width="980" height="2000" loading="lazy" alt="The same game's win chance and lead charts."></div>
+ <div class="duo"><img class="ph" src="img/phone-lock-screen.webp" width="980" height="2000" loading="lazy" alt="An iPhone Lock Screen with a live Rockets and Lakers score."><img class="ph" src="img/phone-team-alerts.webp" width="980" height="2000" loading="lazy" alt="One team's own alert switches."></div>
+</div></section>
+
+<section class="delay"><div class="wrap">
+ <img class="ph" src="img/phone-tv-delay.webp" width="980" height="2000" loading="lazy" alt="The TV delay setting, holding scores back by 30 seconds.">
+ <div><h2>Your stream is behind. Sportside can wait.</h2>
+  <p class="lead">Set a TV delay and scores, alerts, widgets and your Lock Screen all hold back until your stream catches up.</p>
+  <p class="lead">Don't know how far behind you are? Match it to the game clock on your screen.</p></div>
 </div></section>
 
 <section class="more" id="screens">
@@ -145,6 +183,9 @@ footer{background:#000;color:var(--dim);padding:44px var(--gut);font-size:15px}f
   <figure><img class="ph" src="img/phone-replay.webp" width="980" height="2000" loading="lazy" alt="A game being played back, with the shots so far on the court and a slider below."><figcaption>Replay<span>Step back through a game, play by play.</span></figcaption></figure>
   <figure><img class="ph" src="img/phone-game-night.webp" width="980" height="2000" loading="lazy" alt="Four live games shown together on one screen."><figcaption>Game night<span>Four live games on one screen.</span></figcaption></figure>
   <figure><img class="ph" src="img/phone-box-score.webp" width="980" height="2000" loading="lazy" alt="Player stats for a live game."><figcaption>Box score<span>Player stats as the game goes on.</span></figcaption></figure>
+  <figure><img class="ph" src="img/phone-cup-game.webp" width="980" height="2000" loading="lazy" alt="A Carabao Cup quarterfinal: Liverpool 4, Bournemouth 2."><figcaption>Cup games<span>FA Cup, Carabao Cup and Copa del Rey.</span></figcaption></figure>
+  <figure><img class="ph" src="img/phone-leaders.webp" width="980" height="2000" loading="lazy" alt="The league leaders at scoring and other stats."><figcaption>League leaders<span>Top scorers, passers and more.</span></figcaption></figure>
+  <figure><img class="ph" src="img/phone-top25.webp" width="980" height="2000" loading="lazy" alt="The college Top 25, with each team's move since last week."><figcaption>College Top 25<span>The full rankings, and who moved.</span></figcaption></figure>
   <figure><img class="ph" src="img/phone-on-tv.webp" width="980" height="2000" loading="lazy" alt="Games listed with the channel each one is on."><figcaption>On TV<span>What's on, and which of your services has it.</span></figcaption></figure>
   <figure><img class="ph" src="img/phone-standings.webp" width="980" height="2000" loading="lazy" alt="The NBA Eastern Conference table."><figcaption>Standings<span>Where every team sits today.</span></figcaption></figure>
  </div>
@@ -155,7 +196,7 @@ footer{background:#000;color:var(--dim);padding:44px var(--gut);font-size:15px}f
   <dl>
    <div><dt>Basketball</dt><dd><span>NBA</span><span>WNBA</span><span>Men's College</span><span>Women's College</span></dd></div>
    <div><dt>Football</dt><dd><span>NFL</span><span>College Football</span></dd></div>
-   <div><dt>Soccer</dt><dd><span>Premier League</span><span>Champions League</span><span>La Liga</span><span>MLS</span></dd></div>
+   <div><dt>Soccer</dt><dd><span>Premier League</span><span>Champions League</span><span>La Liga</span><span>MLS</span><span>FA Cup</span><span>Carabao Cup</span><span>Copa del Rey</span></dd></div>
    <div><dt>Hockey</dt><dd><span>NHL</span></dd></div>
    <div><dt>Baseball</dt><dd><span>MLB</span></dd></div>
    <div><dt>And more</dt><dd><span>Formula 1</span><span>PGA Tour</span><span>Tennis</span><span>UFC</span></dd></div>
